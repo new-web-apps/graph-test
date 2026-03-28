@@ -2,11 +2,16 @@ var cy = cytoscape({
     container: document.getElementById('cy'), // container to render the graph in
 
     elements: [ // list of graph elements to start with
-        { data: { id: 'a' } }, // node a
-        { data: { id: 'b' } }, // node b
-        { // edge ab
-            data: { id: 'ab', source: 'a', target: 'b' }
-        }
+        { data: { id: 'a1' } }, // node a
+        { data: { id: 'a2' } }, // node b
+        { data: { id: 'a3' } }, // node b
+        { data: { id: 'a4' } }, // node b
+        { data: { id: '12', source: 'a1', target: 'a2' } },
+        { data: { id: '13', source: 'a1', target: 'a3' } },
+        { data: { id: '12_', source: 'a1', target: 'a2' } },
+        { data: { id: '13_', source: 'a1', target: 'a3' } },
+        { data: { id: '23', source: 'a2', target: 'a3' } },
+        { data: { id: '33', source: 'a3', target: 'a3' } },
     ],
 
     style: [ // stylesheet for the graph
@@ -28,8 +33,11 @@ var cy = cytoscape({
         }
     ],
 
-    layout: {
-        name: 'grid', // an example of a simple layout
-        rows: 1
+layout: {
+        name: 'cose',   // <-- название алгоритма
+        fit: true,        // подогнать под размер контейнера
+        padding: 30,      // отступы
+        animate: false,   // анимировать ли перемещение
+        // ... другие параметры, специфичные для конкретного layout
     }
 });
