@@ -1,4 +1,5 @@
-var cy = cytoscape({
+(() => {
+    var cy = cytoscape({
     container: document.getElementById('cy'), // container to render the graph in
 
     elements: [ // list of graph elements to start with
@@ -32,12 +33,26 @@ var cy = cytoscape({
             }
         }
     ],
-
-layout: {
-        name: 'cose',   // <-- название алгоритма
-        fit: true,        // подогнать под размер контейнера
-        padding: 30,      // отступы
-        animate: false,   // анимировать ли перемещение
-        // ... другие параметры, специфичные для конкретного layout
-    }
 });
+
+function runLayout() {
+    console.log('onclick')
+    var layout = cy.layout({
+        name: 'cose',
+        fit: true,
+        padding: 30,
+        animate: true,
+        animationDuration: 500
+    });
+    layout.run();
+ }
+
+    runLayout();
+
+    const button = document.getElementById('myButton');
+
+    // 2. Добавляем обработчик события
+    button.addEventListener('click', function() {
+        runLayout();
+    });
+})()
